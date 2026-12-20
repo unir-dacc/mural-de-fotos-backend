@@ -173,7 +173,7 @@ export class PostsService {
     if (isVideo) {
       thumbnailBuffer = await this.extractVideoThumbnail(buffer);
     } else {
-      thumbnailBuffer = await sharp(buffer)
+      thumbnailBuffer = await sharp(buffer, { failOn: 'error' })
         .rotate()
         .resize({ width: 400, withoutEnlargement: true })
         .jpeg({ quality: 70 })
@@ -224,7 +224,7 @@ export class PostsService {
   private async optimizeImage(
     imageBuffer: Buffer,
   ): Promise<OptimizedMediaResult> {
-    const optimizedBuffer = await sharp(imageBuffer)
+    const optimizedBuffer = await sharp(imageBuffer, { failOn: 'error' })
       .rotate()
       .resize({
         fit: 'inside',
